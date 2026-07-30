@@ -115,7 +115,7 @@ class insecta(datasets.GeneratorBasedBuilder):
             data_dir = (
                 dataset_snapshot_download(
                     "Genius-Society/insecta",
-                    cache_dir=self.cache_dir,
+                    cache_dir=self._cache_downloaded_dir,
                 )
                 + "/已鉴定"
             )
