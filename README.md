@@ -8,6 +8,9 @@ tags:
   - image-classification
   - 图像分类
   - 生物
+language:
+  - zh
+  - la
 ---
 
 # 简介
