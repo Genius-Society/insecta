@@ -18,7 +18,7 @@ The Insecta Video Dataset is a multimodal video library designed for intelligent
 
 ## Environment
 ```bash
-pip install datasets==3.6
+pip install modelscope datasets==3.6
 ```
 
 ## Usage
