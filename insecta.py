@@ -8,29 +8,21 @@ from tqdm import tqdm
 from io import BytesIO
 from modelscope import dataset_snapshot_download
 
-_ENDPOINT = "https://www.modelscope.cn/datasets/Genius-Society"
-
-_HOME = f"{_ENDPOINT}/{os.path.basename(__file__)[:-3]}"
-# for sound
-_ENDPOINT_FM = "https://www.missevan.com"
-
-
-def chrome_ver():
-    return requests.get(
-        f"{_ENDPOINT}/latest_mirrors/resolve/master/chrome/version"
-    ).text.split(".")[0]
-
-
-_HEADER = {
-    "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_ver()}.0.0.0 Safari/537.36"
-}
-
-# for video
-_BVID = "BV14krgYJE4B"
-
 
 class insecta(datasets.GeneratorBasedBuilder):
+    def _chrome_ver(self):
+        self.url = "https://www.modelscope.cn"
+        return requests.get(
+            f"{self.url}/models/Genius-Society/latest_mirrors/resolve/master/chrome/version"
+        ).text.split(".")[0]
+
     def _info(self):
+        self.header = {
+            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{self._chrome_ver()}.0.0.0 Safari/537.36"
+        }
+        self.bvid = "BV14krgYJE4B"
+        self.endpoint = "https://www.missevan.com"
+
         if self.config.name == "default":
             self.config.name = "image"
 
@@ -66,15 +58,15 @@ class insecta(datasets.GeneratorBasedBuilder):
             config_name=self.config.name,
             license="CC-BY-NC-ND",
             version="0.0.1",
-            homepage=_HOME,
+            homepage=f"{self.url}/datasets/Genius-Society/{os.path.basename(__file__)[:-3]}",
         )
 
     def _get_sounds(self, drama_id=73247, page_size=100):
         try:
             response = requests.get(
-                f"{_ENDPOINT_FM}/dramaapi/getdramaepisodedetails",
+                f"{self.endpoint}/dramaapi/getdramaepisodedetails",
                 params={"drama_id": drama_id, "p": 1, "page_size": page_size},
-                headers=_HEADER,
+                headers=self.header,
             )
             response.raise_for_status()
             return response.json()["info"]["Datas"]
@@ -86,7 +78,7 @@ class insecta(datasets.GeneratorBasedBuilder):
 
     def _dld_img(self, url: str):
         try:
-            response = requests.get(url, headers=_HEADER)
+            response = requests.get(url, headers=self.header)
             response.raise_for_status()
             return Image.open(BytesIO(response.content))
 
@@ -99,8 +91,8 @@ class insecta(datasets.GeneratorBasedBuilder):
         try:
             response = requests.get(
                 "https://api.bilibili.com/x/player/pagelist",
-                params={"bvid": _BVID},
-                headers=_HEADER,
+                params={"bvid": self.bvid},
+                headers=self.header,
             )
             response.raise_for_status()
             return response.json()["data"]
@@ -137,7 +129,7 @@ class insecta(datasets.GeneratorBasedBuilder):
                 label, latin = str(file["soundstr"]).split(" ", 1)
                 dataset.append(
                     {
-                        "audio": f"{_ENDPOINT_FM}/soundiframe/{file['id']}?type=small",
+                        "audio": f"{self.endpoint}/soundiframe/{file['id']}?type=small",
                         "image": self._dld_img(file["front_cover"]),
                         "label": label.strip(),
                         "latin": latin.strip(),
@@ -150,7 +142,7 @@ class insecta(datasets.GeneratorBasedBuilder):
                 label, latin = str(file["part"]).split(" ", 1)
                 dataset.append(
                     {
-                        "video": f"https://player.bilibili.com/player.html?bvid={_BVID}&p={file['page']}",
+                        "video": f"https://player.bilibili.com/player.html?bvid={self.bvid}&p={file['page']}",
                         "image": self._dld_img(file["first_frame"]),
                         "duration": file["duration"],
                         "label": label.strip(),
