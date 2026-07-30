@@ -19,7 +19,7 @@ tags:
 
 ## 环境
 ```bash
-pip install datasets==3.6
+pip install modelscope datasets==3.6
 ```
 
 ## 使用
