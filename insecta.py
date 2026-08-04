@@ -13,7 +13,7 @@ class insecta(datasets.GeneratorBasedBuilder):
     def _chrome_ver(self):
         self.url = "https://www.modelscope.cn"
         return requests.get(
-            f"{self.url}/models/Genius-Society/latest_mirrors/resolve/master/chrome/version"
+            f"{self.url}/models/Genius-Society/syncers/resolve/master/chrome/version"
         ).text.split(".")[0]
 
     def _info(self):
