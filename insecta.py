@@ -10,15 +10,19 @@ from modelscope import dataset_snapshot_download
 
 
 class insecta(datasets.GeneratorBasedBuilder):
-    def _chrome_ver(self):
+    def _latest_chrome_ver(self, stable=True):
         self.url = "https://www.modelscope.cn"
-        return requests.get(
+        ver = requests.get(
             f"{self.url}/models/Genius-Society/syncers/resolve/master/chrome/version"
-        ).text.split(".")[0]
+        ).text.strip()
+        if stable:
+            return ver.split(".")[0] + ".0.0.0"
+
+        return ver
 
     def _info(self):
         self.header = {
-            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{self._chrome_ver()}.0.0.0 Safari/537.36"
+            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{self._latest_chrome_ver()} Safari/537.36"
         }
         self.bvid = "BV14krgYJE4B"
         self.endpoint = "https://www.missevan.com"
