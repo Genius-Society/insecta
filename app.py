@@ -26,7 +26,7 @@ def infer(filename: str):
         image_for_draw = image.copy()
         image_height, image_width = image.shape[:2]
         boxes, confs, classes = detector.detect(image)
-        text = i18n("未知")
+        text = "未知"
         for box, _, _ in zip(boxes, confs, classes):
             box = box.astype(np.int32)
             box_width = box[2] - box[0] + 1
@@ -70,7 +70,7 @@ def infer(filename: str):
                 font_size=15,
             )
 
-        outxt = text.split(":")[0] if ":" in text else text
+        outxt = i18n(text.split(":")[0] if ":" in text else text)
         result = Image.fromarray(image_for_draw[:, :, ::-1], mode="RGB")
 
     except Exception as e:
