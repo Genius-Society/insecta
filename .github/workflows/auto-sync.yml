@@ -32,5 +32,5 @@ jobs:
         uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ secrets.MS_TOKEN }}
-          studio: Genius-Society/insecta
+          repo: Genius-Society/insecta
           repo_type: dataset
