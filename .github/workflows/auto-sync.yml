@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: data
 
       - name: Sync to Hugging Face
         if: ${{ github.event_name == 'push' }}
