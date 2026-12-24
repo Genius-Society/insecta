@@ -24,7 +24,7 @@ jobs:
 
       - name: Sync to ModelScope Studio
         if: ${{ github.event_name == 'push' }}
-        uses: worm-holes/sync-to-ms-studio-action@main
+        uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ env.MS_TOKEN }}
           studio: Genius-Society/insecta
