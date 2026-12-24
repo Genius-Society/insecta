@@ -33,4 +33,4 @@ jobs:
         with:
           token: ${{ secrets.MS_TOKEN }}
           studio: Genius-Society/insecta
-          repo-type: dataset
+          repo_type: dataset
