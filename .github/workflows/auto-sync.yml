@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Sync to ModelScope Studio
         if: ${{ github.event_name == 'push' }}
