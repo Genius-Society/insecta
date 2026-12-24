@@ -24,8 +24,8 @@ jobs:
         uses: worm-holes/sync-to-hf-action@main
         with:
           hf_token: ${{ secrets.HF_TOKEN }}
-          repo_type: dataset
           repo_id: Genius-Society/insecta
+          repo_type: dataset
 
       - name: Sync to ModelScope
         if: ${{ github.event_name == 'push' }}
