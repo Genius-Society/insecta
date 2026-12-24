@@ -26,7 +26,19 @@ pip install modelscope datasets==3.6
 ```
 
 ## 使用
-:modelscope-code[]{type="sdk"}
+```python
+from modelscope.msdatasets import MsDataset
+
+ds = MsDataset.load(
+    "Genius-Society/insecta",
+    subset_name="default", # image / sound / video
+    split="train",
+    cache_dir="./__pycache__",
+    trust_remote_code=True,
+)
+for i in ds:
+    print(i)
+```
 
 ## 维护
 #### 跳过大文件
