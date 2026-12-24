@@ -29,13 +29,13 @@ jobs:
         uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ env.MS_TOKEN }}
-          studio: Genius-Society/insecta
+          repo: Genius-Society/insecta
 
       - name: Update ModelScope Studio SDK
         uses: worm-holes/upd-ms-studio-sdk-action@main
         with:
-          ms-token: ${{ env.MS_TOKEN }}
-          studio-id: Genius-Society/insecta
+          token: ${{ env.MS_TOKEN }}
+          studio_id: Genius-Society/insecta
 
       - name: Keep GitHub CI Active
         if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
