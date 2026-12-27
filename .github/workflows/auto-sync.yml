@@ -35,4 +35,4 @@ jobs:
           token: ${{ secrets.MS_TOKEN }}
           repo: Genius-Society/insecta
           repo_type: dataset
-          exclude: "README.en.md,LICENSE,requirements.txt,.git*"
+          exclude: "README.en.md,LICENSE,requirements.txt,.git*,已鉴定"

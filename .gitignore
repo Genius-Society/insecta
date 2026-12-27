@@ -1,2 +1,4 @@
 test.*
 *__pycache__*
+khandy/*
+insectid/*
