@@ -30,6 +30,7 @@ jobs:
         with:
           token: ${{ env.MS_TOKEN }}
           repo: Genius-Society/insecta
+          exclude: .git*,LICENSE,README.md,requirements.txt
 
       - name: Update ModelScope Studio SDK
         uses: worm-holes/upd-ms-studio-sdk-action@main
